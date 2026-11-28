@@ -1,0 +1,6 @@
+{
+  "name": "Accii",
+  "description": "Агрегатор скидок и акций твоего города",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
