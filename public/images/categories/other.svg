@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(460 270) rotate(90) scale(260 320)">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bagFront" x1="290" y1="210" x2="510" y2="465" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </linearGradient>
+    <linearGradient id="tagGrad" x1="390" y1="250" x2="520" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <circle cx="140" cy="110" r="180" fill="#ffffff" fill-opacity="0.03"/>
+  <circle cx="690" cy="500" r="210" fill="#ffffff" fill-opacity="0.03"/>
+
+  <!-- Subtle architectural grid lines -->
+  <path d="M0 440 H800" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M180 0 V600 M620 0 V600" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+
+  <!-- Soft shadow -->
+  <ellipse cx="400" cy="462" rx="145" ry="20" fill="#09090b" fill-opacity="0.38"/>
+
+  <!-- Shopping bag handle -->
+  <path d="M348 228 V186 C348 156 371 136 400 136 C429 136 452 156 452 186 V228" stroke="#f4f4f5" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Shopping bag body -->
+  <path d="M292 222 C292 212 300 204 310 204 H490 C500 204 508 212 508 222 L526 426 C527 440 516 452 502 452 H298 C284 452 273 440 274 426 L292 222 Z" fill="url(#bagFront)"/>
+  <path d="M508 222 L526 426 C527 440 516 452 502 452 H476 L466 204 H490 C500 204 508 212 508 222 Z" fill="#d4d4d8" fill-opacity="0.55"/>
+
+  <!-- Discount tag -->
+  <g transform="rotate(-10 435 325)">
+    <rect x="372" y="252" width="132" height="148" rx="22" fill="url(#tagGrad)"/>
+    <circle cx="438" cy="278" r="9" fill="#ffffff"/>
+    <circle cx="412" cy="316" r="12" stroke="#ffffff" stroke-width="8"/>
+    <circle cx="464" cy="364" r="12" stroke="#ffffff" stroke-width="8"/>
+    <path d="M466 310 L410 370" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

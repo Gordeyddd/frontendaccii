@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import { formatExpiryDate, formatRelativeTime, isExpiringSoon } from '@/lib/date';
-import { buildImageProxyUrl, extractMediaUrls } from '@/lib/media';
+import {
+  buildImageProxyUrl,
+  buildTelegramMediaUrl,
+  extractMediaUrls,
+  getCategoryFallbackImage,
+} from '@/lib/media';
 import { cn } from '@/lib/utils';
 import { Promotion } from '@/types/promotions';
 
@@ -18,6 +23,11 @@ export function PromotionCard({
   selectedTag,
   onSelectTag,
 }: PromotionCardProps) {
+  const categoryFallback = useMemo(
+    () => getCategoryFallbackImage(promotion.category),
+    [promotion.category]
+  );
+
   const imageCandidates = useMemo(() => {
     const normalized = extractMediaUrls(promotion.media_urls);
     const candidates: string[] = [];
@@ -26,14 +36,23 @@ export function PromotionCard({
       if (url.startsWith('data:')) {
         candidates.push(url);
       } else {
-        // Try direct URL first, then automatically fall back to our WebP/MIME-fixing proxy
         candidates.push(url);
         candidates.push(buildImageProxyUrl(url));
       }
     }
 
+    // If backend didn't extract WebP/link-preview/video-thumb into media_urls,
+    // recover it automatically from the Telegram post embed
+    const telegramFallback = buildTelegramMediaUrl(promotion.post_url);
+    if (telegramFallback) {
+      candidates.push(telegramFallback);
+    }
+
+    // Final guaranteed category template image instead of emoji
+    candidates.push(categoryFallback);
+
     return candidates;
-  }, [promotion.media_urls]);
+  }, [promotion.media_urls, promotion.post_url, categoryFallback]);
 
   const [candidateIndex, setCandidateIndex] = useState(0);
 
@@ -41,49 +60,35 @@ export function PromotionCard({
     setCandidateIndex(0);
   }, [promotion.id, imageCandidates]);
 
-  const activeImageSrc = imageCandidates[candidateIndex];
-  const showImage = Boolean(activeImageSrc);
+  const activeImageSrc = imageCandidates[candidateIndex] || categoryFallback;
+  const isTemplateFallback = activeImageSrc === categoryFallback;
   const relativeDate = formatRelativeTime(promotion.published_at);
   const expiryText = formatExpiryDate(promotion.expires_at);
   const expiringSoon = isExpiringSoon(promotion.expires_at);
 
   const handleImageError = () => {
-    setCandidateIndex((prev) => prev + 1);
+    setCandidateIndex((prev) =>
+      prev + 1 < imageCandidates.length ? prev + 1 : prev
+    );
   };
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 sm:rounded-xl">
       {/* Media Container */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800/70">
-        {showImage ? (
-          <img
-            key={activeImageSrc}
-            src={activeImageSrc}
-            alt={promotion.title}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={handleImageError}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200/70 p-6 dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-800/60">
-            <span
-              aria-hidden="true"
-              className="text-5xl leading-none transition-transform duration-200 group-hover:scale-110"
-            >
-              {promotion.category?.icon || '🏷️'}
-            </span>
-            {promotion.category?.name && (
-              <span className="mt-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                {promotion.category.name}
-              </span>
-            )}
-          </div>
-        )}
+        <img
+          key={activeImageSrc}
+          src={activeImageSrc}
+          alt={promotion.title}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={handleImageError}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
 
-        {showImage && promotion.discount_info && (
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/35 to-transparent" />
+        {(promotion.discount_info || isTemplateFallback) && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/40 to-transparent" />
         )}
 
         {promotion.discount_info && (

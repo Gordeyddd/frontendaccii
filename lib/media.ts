@@ -21,7 +21,6 @@ export function normalizeMediaUrl(raw: unknown): string | null {
     return value;
   }
 
-  // Handle protocol-relative URLs
   if (value.startsWith('//')) {
     value = `https:${value}`;
   } else if (value.startsWith('/')) {
@@ -30,7 +29,6 @@ export function normalizeMediaUrl(raw: unknown): string | null {
     value = `${API_URL}/${value.replace(/^\/+/, '')}`;
   }
 
-  // Upgrade http -> https for remote hosts to avoid Mixed Content blocking in browsers
   try {
     const parsed = new URL(value);
     const isLocalHost =
@@ -78,4 +76,70 @@ export function extractMediaUrls(mediaUrls: unknown): string[] {
 
 export function buildImageProxyUrl(url: string): string {
   return `/api/image-proxy?url=${encodeURIComponent(url)}`;
+}
+
+export function buildTelegramMediaUrl(postUrl?: string | null): string | null {
+  if (!postUrl) return null;
+  try {
+    const parsed = new URL(postUrl.trim());
+    const host = parsed.hostname.toLowerCase();
+    if (host !== 't.me' && host !== 'telegram.me' && host !== 'www.t.me') {
+      return null;
+    }
+    const parts = parsed.pathname.split('/').filter(Boolean);
+    if (parts.length < 2) return null;
+    return `/api/telegram-media?post_url=${encodeURIComponent(parsed.toString())}`;
+  } catch {
+    return null;
+  }
+}
+
+export function getCategoryFallbackImage(
+  category?: { slug?: string | null; name?: string | null } | null
+): string {
+  const slug = (category?.slug || '').toLowerCase();
+  const name = (category?.name || '').toLowerCase();
+
+  if (slug === 'eda' || slug === 'food' || name.includes('еда') || name.includes('напит')) {
+    return '/images/categories/eda.jpg';
+  }
+  if (
+    slug === 'gadgets' ||
+    slug === 'gadzhety' ||
+    slug === 'tech' ||
+    name.includes('гаджет') ||
+    name.includes('техник')
+  ) {
+    return '/images/categories/gadgets.jpg';
+  }
+  if (
+    slug === 'beauty' ||
+    slug === 'krasota' ||
+    name.includes('красот') ||
+    name.includes('здоров')
+  ) {
+    return '/images/categories/beauty.jpg';
+  }
+  if (
+    slug === 'clothes' ||
+    slug === 'odezhda' ||
+    slug === 'fashion' ||
+    name.includes('одежд') ||
+    name.includes('обув')
+  ) {
+    return '/images/categories/clothes.jpg';
+  }
+  if (
+    slug === 'entertainment' ||
+    slug === 'razvlecheniya' ||
+    name.includes('развлеч') ||
+    name.includes('кино')
+  ) {
+    return '/images/categories/entertainment.jpg';
+  }
+  if (slug === 'services' || slug === 'uslugi' || name.includes('услуг')) {
+    return '/images/categories/services.jpg';
+  }
+
+  return '/images/categories/other.svg';
 }

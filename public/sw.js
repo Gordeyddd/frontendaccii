@@ -1,4 +1,4 @@
-const CACHE_NAME = 'accii-shell-v1';
+const CACHE_NAME = 'accii-shell-v2';
 const STATIC_ASSETS = [
   '/',
   '/favicon.ico',
@@ -7,6 +7,13 @@ const STATIC_ASSETS = [
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',
+  '/images/categories/eda.jpg',
+  '/images/categories/gadgets.jpg',
+  '/images/categories/beauty.jpg',
+  '/images/categories/clothes.jpg',
+  '/images/categories/entertainment.jpg',
+  '/images/categories/services.jpg',
+  '/images/categories/other.svg',
 ];
 
 self.addEventListener('install', (event) => {
