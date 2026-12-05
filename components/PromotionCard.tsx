@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import { formatExpiryDate, formatRelativeTime, isExpiringSoon } from '@/lib/date';
+import { buildImageProxyUrl, extractMediaUrls } from '@/lib/media';
 import { cn } from '@/lib/utils';
 import { Promotion } from '@/types/promotions';
 
@@ -17,13 +18,38 @@ export function PromotionCard({
   selectedTag,
   onSelectTag,
 }: PromotionCardProps) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const imageCandidates = useMemo(() => {
+    const normalized = extractMediaUrls(promotion.media_urls);
+    const candidates: string[] = [];
 
-  const primaryImage = promotion.media_urls?.[0];
-  const showImage = Boolean(primaryImage) && !imageFailed;
+    for (const url of normalized) {
+      if (url.startsWith('data:')) {
+        candidates.push(url);
+      } else {
+        // Try direct URL first, then automatically fall back to our WebP/MIME-fixing proxy
+        candidates.push(url);
+        candidates.push(buildImageProxyUrl(url));
+      }
+    }
+
+    return candidates;
+  }, [promotion.media_urls]);
+
+  const [candidateIndex, setCandidateIndex] = useState(0);
+
+  useEffect(() => {
+    setCandidateIndex(0);
+  }, [promotion.id, imageCandidates]);
+
+  const activeImageSrc = imageCandidates[candidateIndex];
+  const showImage = Boolean(activeImageSrc);
   const relativeDate = formatRelativeTime(promotion.published_at);
   const expiryText = formatExpiryDate(promotion.expires_at);
   const expiringSoon = isExpiringSoon(promotion.expires_at);
+
+  const handleImageError = () => {
+    setCandidateIndex((prev) => prev + 1);
+  };
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 sm:rounded-xl">
@@ -31,11 +57,13 @@ export function PromotionCard({
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800/70">
         {showImage ? (
           <img
-            src={primaryImage}
+            key={activeImageSrc}
+            src={activeImageSrc}
             alt={promotion.title}
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
-            onError={() => setImageFailed(true)}
+            onError={handleImageError}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (

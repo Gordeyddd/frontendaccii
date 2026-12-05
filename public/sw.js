@@ -41,8 +41,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Never intercept cross-origin API calls; let network handle live promotions
-  if (url.origin !== self.location.origin) {
+  // Never intercept cross-origin API calls or /api/* endpoints
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
     return;
   }
 
