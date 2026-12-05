@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, MapPin, Moon, Search, Sun, X } from 'lucide-react';
+import { PWAInstallButton } from '@/components/PWAInstallButton';
 import { Theme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
 import { Region } from '@/types/promotions';
@@ -10,6 +11,7 @@ interface HeaderProps {
   regions: Region[];
   selectedRegion: string;
   onSelectRegion: (slug: string) => void;
+  onOpenMobileCitySheet: () => void;
   searchQuery: string;
   onSearchChange: (value: string) => void;
   theme: Theme;
@@ -21,6 +23,7 @@ export function Header({
   regions,
   selectedRegion,
   onSelectRegion,
+  onOpenMobileCitySheet,
   searchQuery,
   onSearchChange,
   theme,
@@ -62,16 +65,22 @@ export function Header({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/95">
-      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 md:flex-nowrap md:gap-6">
+    <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/95 backdrop-blur-md pt-safe dark:border-zinc-800 dark:bg-zinc-950/95">
+      <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6 md:py-3 lg:px-8">
+        <div className="flex items-center justify-between gap-2.5 md:gap-6">
           {/* Brand */}
           <button
             type="button"
             onClick={onLogoClick}
-            className="group flex shrink-0 items-baseline gap-3 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+            className="group flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
           >
-            <span className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+            <img
+              src="/pwa-192x192.png"
+              alt=""
+              aria-hidden="true"
+              className="h-7 w-7 shrink-0 rounded-lg shadow-sm sm:h-8 sm:w-8"
+            />
+            <span className="text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
               Acc<span className="text-orange-600 dark:text-orange-500">ii</span>
             </span>
             <span className="hidden whitespace-nowrap text-xs font-medium text-zinc-500 dark:text-zinc-400 lg:inline">
@@ -79,8 +88,8 @@ export function Header({
             </span>
           </button>
 
-          {/* Search Bar */}
-          <div className="order-3 w-full md:order-2 md:max-w-md md:flex-1 lg:max-w-lg">
+          {/* Desktop Search Bar (Mobile search lives in feed to keep sticky header compact) */}
+          <div className="hidden md:block md:max-w-md md:flex-1 lg:max-w-lg">
             <div className="relative flex items-center">
               <Search
                 className="pointer-events-none absolute left-3.5 h-4 w-4 text-zinc-400 dark:text-zinc-500"
@@ -112,9 +121,24 @@ export function Header({
             </div>
           </div>
 
-          {/* Right controls: City selector + Theme toggle */}
-          <div className="order-2 flex shrink-0 items-center gap-2.5 md:order-3">
-            <div className="relative" ref={dropdownRef}>
+          {/* Right controls */}
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Mobile City Sheet Trigger */}
+            <button
+              type="button"
+              onClick={onOpenMobileCitySheet}
+              aria-label="Выбрать город"
+              className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors active:scale-[0.98] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 md:hidden"
+            >
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-500" />
+              <span className="max-w-[96px] truncate">
+                {activeRegion ? activeRegion.name : 'Все города'}
+              </span>
+              <ChevronDown className="h-3.5 w-3.5 text-zinc-400" />
+            </button>
+
+            {/* Desktop City Dropdown */}
+            <div className="relative hidden md:block" ref={dropdownRef}>
               <button
                 type="button"
                 onClick={() => setIsRegionOpen((prev) => !prev)}
@@ -123,7 +147,7 @@ export function Header({
                 className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80"
               >
                 <MapPin className="h-4 w-4 shrink-0 text-orange-600 dark:text-orange-500" />
-                <span className="max-w-[120px] truncate sm:max-w-[160px]">
+                <span className="max-w-[160px] truncate">
                   {activeRegion ? activeRegion.name : 'Все города'}
                 </span>
                 <ChevronDown
@@ -198,6 +222,8 @@ export function Header({
               )}
             </div>
 
+            <PWAInstallButton />
+
             <button
               type="button"
               onClick={onToggleTheme}
@@ -205,7 +231,7 @@ export function Header({
                 theme === 'dark' ? 'Включить светлую тему' : 'Включить темную тему'
               }
               title={theme === 'dark' ? 'Светлая тема' : 'Темная тема'}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 sm:h-10 sm:w-10"
             >
               {theme === 'dark' ? (
                 <Sun className="h-4 w-4 text-amber-400" />

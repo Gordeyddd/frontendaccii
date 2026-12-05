@@ -26,7 +26,7 @@ export function PromotionCard({
   const expiringSoon = isExpiringSoon(promotion.expires_at);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200/80 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 sm:rounded-xl">
       {/* Media Container */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800/70">
         {showImage ? (
@@ -66,7 +66,7 @@ export function PromotionCard({
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         {(promotion.category || promotion.region) && (
           <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
             {promotion.category?.icon && (
@@ -95,7 +95,7 @@ export function PromotionCard({
         </p>
 
         {promotion.tags && promotion.tags.length > 0 && (
-          <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
             {promotion.tags.map((tag) => {
               const isSelected = selectedTag === tag.slug;
               return (
@@ -104,7 +104,7 @@ export function PromotionCard({
                   type="button"
                   onClick={() => onSelectTag(isSelected ? '' : tag.slug)}
                   className={cn(
-                    'text-xs font-medium transition-colors',
+                    'py-1 text-xs font-medium transition-colors',
                     isSelected
                       ? 'font-semibold text-orange-600 dark:text-orange-400'
                       : 'text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200'
@@ -119,7 +119,7 @@ export function PromotionCard({
       </div>
 
       {/* Footer */}
-      <div className="mt-auto border-t border-zinc-100 px-5 pb-5 pt-3.5 dark:border-zinc-800/80">
+      <div className="mt-auto border-t border-zinc-100 px-4 pb-4 pt-3.5 dark:border-zinc-800/80 sm:px-5 sm:pb-5">
         <div className="mb-3 flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
           <div className="flex min-w-0 items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
@@ -152,7 +152,7 @@ export function PromotionCard({
           href={promotion.post_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-orange-500 dark:hover:text-white"
+          className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-4 text-sm font-semibold text-white transition-all hover:bg-orange-600 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-orange-500 dark:hover:text-white sm:h-10 sm:rounded-lg"
         >
           <span>В Telegram</span>
           <ArrowUpRight className="h-4 w-4 shrink-0" />

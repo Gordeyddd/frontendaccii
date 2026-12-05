@@ -29,7 +29,7 @@ export function TagFilterBar({
 }: TagFilterBarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200/70 pb-4 dark:border-zinc-800/80">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="no-scrollbar -mx-4 flex w-[calc(100%+2rem)] items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0">
         {tags.map((tag) => {
           const isActive = selectedTag === tag.slug;
           return (
@@ -38,7 +38,7 @@ export function TagFilterBar({
               type="button"
               onClick={() => onSelectTag(isActive ? '' : tag.slug)}
               className={cn(
-                'inline-flex h-9 items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500',
+                'inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-xs font-semibold transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:h-9 sm:px-3',
                 isActive
                   ? 'bg-orange-600 text-white dark:bg-orange-500 dark:text-white'
                   : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800'
@@ -53,7 +53,7 @@ export function TagFilterBar({
           <div className="mx-1 hidden h-5 w-px bg-zinc-200 dark:bg-zinc-800 sm:block" />
         )}
 
-        <label className="inline-flex h-9 cursor-pointer select-none items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700">
+        <label className="inline-flex h-10 shrink-0 cursor-pointer select-none items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 sm:h-9 sm:px-3">
           <input
             type="checkbox"
             checked={hasDiscountOnly}
@@ -74,7 +74,7 @@ export function TagFilterBar({
         </label>
       </div>
 
-      <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+      <div className="flex w-full items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400 sm:w-auto sm:justify-end">
         {!isLoading && (
           <span className="tabular-nums">
             Найдено:{' '}
@@ -88,7 +88,7 @@ export function TagFilterBar({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 sm:h-8"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Сбросить</span>

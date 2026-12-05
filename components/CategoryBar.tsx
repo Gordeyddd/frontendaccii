@@ -23,11 +23,11 @@ export function CategoryBar({
 
   if (isLoading && categories.length === 0) {
     return (
-      <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-1">
+      <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
         {Array.from({ length: 5 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-10 w-32 shrink-0 animate-pulse rounded-lg bg-zinc-200/80 dark:bg-zinc-800"
+            className="h-11 w-32 shrink-0 animate-pulse rounded-xl bg-zinc-200/80 dark:bg-zinc-800 sm:h-10 sm:rounded-lg"
           />
         ))}
       </div>
@@ -36,12 +36,12 @@ export function CategoryBar({
 
   return (
     <nav aria-label="Категории акций" className="relative">
-      <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-1">
+      <div className="no-scrollbar overscroll-x-contain -mx-4 flex items-center gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
         <button
           type="button"
           onClick={() => onSelectCategory('')}
           className={cn(
-            'inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500',
+            'inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:h-10 sm:rounded-lg',
             selectedCategory === ''
               ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
               : 'border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800'
@@ -70,7 +70,7 @@ export function CategoryBar({
               type="button"
               onClick={() => onSelectCategory(isActive ? '' : category.slug)}
               className={cn(
-                'inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500',
+                'inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:h-10 sm:rounded-lg',
                 isActive
                   ? 'bg-zinc-900 font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900'
                   : 'border border-zinc-200 bg-white font-medium text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800'
